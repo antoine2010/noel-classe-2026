@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyeux Noël la Classe • 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Playfair Display, Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Thème et typographie personnalisés */
+        :root {
+            --gold: #f6d365;
+            --gold-deep: #d4af37;
+            --burgundy: #2c0b1e;
+            --midnight: #0a0e27;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(160deg, #090d24 0%, #1c0c24 45%, #3b0d1f 100%);
+            background-attachment: fixed;
+            color: #fdf6e3;
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+            line-height: 1.55;
+            overflow: visible;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+            line-height: 1.6;
+            overflow: visible;
+        }
+
+        /* Effet Glassmorphism doré */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(246, 211, 101, 0.22);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(246, 211, 101, 0.7);
+            box-shadow: 0 14px 36px rgba(246, 211, 101, 0.22), 0 0 20px rgba(246, 211, 101, 0.15);
+        }
+
+        /* Guirlande lumineuse en haut */
+        .fairy-lights-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 48px;
+            pointer-events: none;
+            z-index: 40;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            overflow: hidden;
+        }
+
+        .wire {
+            position: absolute;
+            top: -12px;
+            left: -2%;
+            width: 104%;
+            height: 30px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.18);
+            border-radius: 50%;
+        }
+
+        .bulb {
+            position: relative;
+            width: 12px;
+            height: 16px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            margin-top: 10px;
+            animation: twinkle 2.4s infinite alternate ease-in-out;
+        }
+
+        .bulb::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 3px;
+            width: 6px;
+            height: 5px;
+            background: #2c2c2c;
+            border-radius: 2px;
+        }
+
+        .bulb.gold {
+            background: #ffe082;
+            box-shadow: 0 0 14px 4px rgba(255, 224, 130, 0.75);
+        }
+        .bulb.rose {
+            background: #ff8a9e;
+            box-shadow: 0 0 14px 4px rgba(255, 138, 158, 0.75);
+            animation-delay: 0.7s;
+        }
+        .bulb.warm {
+            background: #ffd180;
+            box-shadow: 0 0 14px 4px rgba(255, 209, 128, 0.75);
+            animation-delay: 1.4s;
+        }
+        .bulb.red {
+            background: #ff5252;
+            box-shadow: 0 0 14px 4px rgba(255, 82, 82, 0.65);
+            animation-delay: 0.3s;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.45; transform: scale(0.92); }
+            100% { opacity: 1; transform: scale(1.08); }
+        }
+
+        /* Texte doré scintillant */
+        .gold-text {
+            background: linear-gradient(120deg, #fff3c4 0%, #f6d365 40%, #d4af37 70%, #fff3c4 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 5s linear infinite;
+            text-shadow: 0 0 30px rgba(246, 211, 101, 0.25);
+            display: inline-block;
+            padding: 0.28em 0.45em;
+            line-height: 1.5;
+            overflow: visible;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* Ballons flottants */
+        #balloons-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 6;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -140px;
+            width: 54px;
+            height: 68px;
+            border-radius: 50% 50% 50% 50% / 44% 44% 56% 56%;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: inset -8px -12px 18px rgba(0,0,0,0.25), inset 8px 10px 16px rgba(255,255,255,0.45), 0 8px 24px rgba(0,0,0,0.28);
+            animation: floatUp linear forwards;
+            transition: transform 0.15s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .balloon:hover {
+            transform: scale(1.1);
+        }
+
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 8px solid currentColor;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            width: 1.5px;
+            height: 56px;
+            background: rgba(255, 235, 190, 0.55);
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(-3deg);
+                opacity: 0;
+            }
+            8% {
+                opacity: 0.72;
+            }
+            50% {
+                transform: translateY(-60vh) translateX(22px) rotate(4deg);
+            }
+            90% {
+                opacity: 0.68;
+            }
+            100% {
+                transform: translateY(-130vh) translateX(-18px) rotate(-3deg);
+                opacity: 0;
+            }
+        }
+
+        /* Animations du Modal */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            transform: scale(0.85) translateY(20px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .modal-backdrop.active .modal-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        /* Cœurs / étoiles pulsants dans le modal */
+        .pulse-heart {
+            animation: heartBeat 1.8s infinite ease-in-out;
+        }
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.18); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.12); }
+            70% { transform: scale(1); }
+        }
+
+        /* Canvas neige & confettis */
+        #snow-canvas, #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #snow-canvas { z-index: 5; }
+        #confetti-canvas { z-index: 60; }
+
+        /* Barre de recherche */
+        .search-input:focus {
+            outline: none;
+            border-color: #f6d365;
+            box-shadow: 0 0 20px rgba(246, 211, 101, 0.25);
+        }
+
+        /* Scrollbar discrète */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0d0b1e; }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(246, 211, 101, 0.35);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(246, 211, 101, 0.65);
+        }
+
+        /* Sapin de Noël décoré dans le coin inférieur gauche */
+        .corner-tree {
+            position: fixed;
+            bottom: -4px;
+            left: 12px;
+            width: 118px;
+            z-index: 20;
+            pointer-events: none;
+            filter: drop-shadow(0 0 18px rgba(246, 211, 101, 0.25));
+            transition: transform 0.3s ease;
+        }
+        @media (max-width: 640px) {
+            .corner-tree {
+                width: 78px;
+                left: 6px;
+                opacity: 0.85;
+            }
+        }
+        .tree-ornament {
+            animation: ornamentGlow 2s infinite alternate ease-in-out;
+        }
+        .tree-ornament.delay-1 { animation-delay: 0.5s; }
+        .tree-ornament.delay-2 { animation-delay: 1s; }
+        .tree-ornament.delay-3 { animation-delay: 1.5s; }
+        .tree-star {
+            transform-origin: 60px 18px;
+            animation: starPulse 2.4s infinite ease-in-out;
+        }
+        @keyframes ornamentGlow {
+            0% { opacity: 0.55; filter: drop-shadow(0 0 2px currentColor); }
+            100% { opacity: 1; filter: drop-shadow(0 0 8px currentColor); }
+        }
+        @keyframes starPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 224, 130, 0.7)); }
+            50% { transform: scale(1.16); filter: drop-shadow(0 0 16px rgba(255, 224, 130, 1)); }
+        }
+
+        /* Père Noël et son traîneau traversant le ciel */
+        #santa-sleigh-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 220px;
+            pointer-events: none;
+            z-index: 8;
+            overflow: hidden;
+        }
+        #santa-sleigh {
+            position: absolute;
+            top: 52px;
+            left: -340px;
+            width: 280px;
+            opacity: 0;
+            filter: drop-shadow(0 0 12px rgba(246, 211, 101, 0.55));
+        }
+        #santa-sleigh.flying {
+            animation: flyAcrossSky 11s linear forwards;
+        }
+        @keyframes flyAcrossSky {
+            0% {
+                transform: translateX(0) translateY(0) rotate(-2deg);
+                opacity: 0;
+            }
+            6% {
+                opacity: 0.92;
+            }
+            25% {
+                transform: translateX(calc(25vw + 100px)) translateY(-14px) rotate(1deg);
+            }
+            50% {
+                transform: translateX(calc(50vw + 220px)) translateY(8px) rotate(-1deg);
+            }
+            75% {
+                transform: translateX(calc(75vw + 340px)) translateY(-12px) rotate(1.5deg);
+            }
+            94% {
+                opacity: 0.92;
+            }
+            100% {
+                transform: translateX(calc(100vw + 480px)) translateY(4px) rotate(-2deg);
+                opacity: 0;
+            }
+        }
+        @media (max-width: 640px) {
+            #santa-sleigh {
+                width: 190px;
+                top: 44px;
+            }
+        }
+        /* Les ballons restent derrière les cartes mais cliquables dans les espaces vides */
+        main { pointer-events: none; }
+        main button, main input, main p, main h1, main #students-grid { pointer-events: auto; }
+
+        #player { bottom: calc(14px + env(safe-area-inset-bottom)); }
+        #player button { width: 36px; height: 36px; border-radius: 999px; cursor: pointer; }
+        #player button:hover { background: rgba(255,255,255,0.12); }
+        #player:hover { transform: none; }
+        #eq { display: flex; align-items: flex-end; gap: 2px; height: 18px; }
+        #eq i { width: 3px; height: 3px; background: #f6d365; border-radius: 2px; }
+        #volume { accent-color: #f6d365; }
+        footer { padding-bottom: 7rem; }
+        #intro { transition: opacity .6s ease, visibility .6s; }
+        #intro.gone { opacity: 0; visibility: hidden; }
+        .card-seen { border-color: rgba(246, 211, 101, 0.65); }
+        @media (prefers-reduced-motion: reduce) {
+            #balloons-layer, #santa-sleigh-layer, #snow-canvas { display: none; }
+        }
+    </style>
+</head>
+<body class="relative selection:bg-amber-300/30 selection:text-amber-100">
+
+    <!-- Canvas pour la neige -->
+    <canvas id="snow-canvas"></canvas>
+    <!-- Canvas pour les confettis et étincelles -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Guirlande lumineuse en haut -->
+    <div class="fairy-lights-container" id="fairy-lights" aria-hidden="true">
+        <div class="wire"></div>
+    </div>
+
+    <!-- Père Noël sur son traîneau tiré par ses rennes -->
+    <div id="santa-sleigh-layer" aria-hidden="true">
+        <div id="santa-sleigh">
+            <svg viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                <defs>
+                    <linearGradient id="santaGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#fff3c4"/>
+                        <stop offset="50%" stop-color="#f6d365"/>
+                        <stop offset="100%" stop-color="#d4af37"/>
+                    </linearGradient>
+                </defs>
+                <!-- Traînée lumineuse -->
+                <path d="M5 72 Q 40 68, 72 72" stroke="#ffe082" stroke-width="1.5" stroke-dasharray="3 5" opacity="0.55"/>
+                <!-- Traîneau & Père Noël -->
+                <g fill="url(#santaGold)">
+                    <!-- Patins -->
+                    <path d="M52 82 L122 82 C132 82 136 74 134 68" stroke="url(#santaGold)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                    <path d="M68 82 L68 72 M108 82 L108 72" stroke="url(#santaGold)" stroke-width="2.5"/>
+                    <!-- Corps du traîneau -->
+                    <path d="M55 58 C55 46, 70 46, 74 56 L108 56 C114 48, 126 52, 124 64 L118 73 L60 73 Z"/>
+                    <!-- Hotte de cadeaux -->
+                    <ellipse cx="74" cy="48" rx="12" ry="10"/>
+                    <!-- Père Noël -->
+                    <circle cx="95" cy="42" r="6.5"/>
+                    <path d="M89 39 L95 29 L101 39 Z"/>
+                    <circle cx="94" cy="28" r="2.2" fill="#fff8e1"/>
+                    <path d="M87 56 C87 48, 103 48, 103 56 Z"/>
+                </g>
+                <!-- Rênes (cordes) -->
+                <path d="M122 57 Q 165 62, 200 50" stroke="#ffe082" stroke-width="1.3" fill="none" opacity="0.8"/>
+                <path d="M122 57 Q 195 66, 265 48" stroke="#ffe082" stroke-width="1.2" fill="none" opacity="0.7"/>
+                <path d="M122 57 Q 225 69, 320 46" stroke="#ffe082" stroke-width="1.2" fill="none" opacity="0.7"/>
+                <!-- Renne 1 (arrière) -->
+                <g fill="url(#santaGold)" transform="translate(175, 28)">
+                    <ellipse cx="22" cy="28" rx="14" ry="7"/>
+                    <path d="M32 24 L38 14 L42 16 L36 27 Z"/>
+                    <circle cx="40" cy="14" r="3.5"/>
+                    <path d="M39 11 L37 4 M41 11 L44 5" stroke="url(#santaGold)" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M14 34 L10 46 M18 34 L16 47 M28 34 L31 46 M32 33 L38 44" stroke="url(#santaGold)" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+                <!-- Renne 2 (milieu) -->
+                <g fill="url(#santaGold)" transform="translate(232, 25)">
+                    <ellipse cx="22" cy="28" rx="14" ry="7"/>
+                    <path d="M32 24 L38 14 L42 16 L36 27 Z"/>
+                    <circle cx="40" cy="14" r="3.5"/>
+                    <path d="M39 11 L37 4 M41 11 L44 5" stroke="url(#santaGold)" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M14 34 L10 46 M18 34 L16 47 M28 34 L31 46 M32 33 L38 44" stroke="url(#santaGold)" stroke-width="2.2" stroke-linecap="round"/>
+                </g>
+                <!-- Renne 3 (Rodolphe avec nez rouge) -->
+                <g fill="url(#santaGold)" transform="translate(290, 22)">
+                    <ellipse cx="22" cy="28" rx="14.5" ry="7.2"/>
+                    <path d="M32 24 L39 13 L43 15 L36 27 Z"/>
+                    <circle cx="41" cy="13" r="3.8"/>
+                    <!-- Bois -->
+                    <path d="M40 10 L37 2 M38 6 L34 5 M42 10 L46 3 M44 6 L49 6" stroke="url(#santaGold)" stroke-width="1.6" stroke-linecap="round"/>
+                    <!-- Pattes -->
+                    <path d="M14 34 L9 46 M18 34 L16 47 M29 34 L32 46 M33 33 L39 44" stroke="url(#santaGold)" stroke-width="2.3" stroke-linecap="round"/>
+                    <!-- Nez rouge brillant de Rodolphe -->
+                    <circle cx="45.5" cy="13.5" r="2.6" fill="#ff3b30">
+                        <animate attributeName="opacity" values="0.7;1;0.7" dur="1.1s" repeatCount="indefinite"/>
+                    </circle>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Couche des ballons flottants -->
+    <div id="balloons-layer" aria-hidden="true"></div>
+
+    <!-- Sapin de Noël décoré fixé dans le coin inférieur gauche -->
+    <div class="corner-tree" aria-hidden="true">
+        <svg viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+            <!-- Étoile dorée au sommet -->
+            <path class="tree-star" d="M60 4 L64.5 14 L75 15 L67 22 L69.5 32.5 L60 27 L50.5 32.5 L53 22 L45 15 L55.5 14 Z" fill="#ffe082"/>
+            <!-- Étages du sapin -->
+            <polygon points="60,24 34,62 86,62" fill="#1b5e20"/>
+            <polygon points="60,46 25,94 95,94" fill="#2e7d32"/>
+            <polygon points="60,72 16,130 104,130" fill="#1b5e20"/>
+            <!-- Guirlandes dorées -->
+            <path d="M40 55 Q60 66 80 55" stroke="#f6d365" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.85"/>
+            <path d="M31 85 Q60 100 89 85" stroke="#f6d365" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.85"/>
+            <path d="M23 118 Q60 135 97 118" stroke="#f6d365" stroke-width="2.8" stroke-linecap="round" fill="none" opacity="0.85"/>
+            <!-- Boules et lumières scintillantes -->
+            <circle class="tree-ornament" cx="50" cy="48" r="3.5" fill="#ff5252"/>
+            <circle class="tree-ornament delay-1" cx="70" cy="52" r="3.2" fill="#ffe082"/>
+            <circle class="tree-ornament delay-2" cx="42" cy="80" r="3.8" fill="#ff8a9e"/>
+            <circle class="tree-ornament delay-3" cx="62" cy="76" r="3.4" fill="#ffe082"/>
+            <circle class="tree-ornament delay-1" cx="78" cy="84" r="3.8" fill="#ff5252"/>
+            <circle class="tree-ornament delay-2" cx="34" cy="112" r="4" fill="#ffe082"/>
+            <circle class="tree-ornament" cx="55" cy="116" r="4.2" fill="#ff5252"/>
+            <circle class="tree-ornament delay-3" cx="74" cy="110" r="3.6" fill="#ff8a9e"/>
+            <circle class="tree-ornament delay-1" cx="89" cy="120" r="3.8" fill="#ffe082"/>
+            <!-- Tronc -->
+            <rect x="52" y="130" width="16" height="22" rx="2" fill="#5d4037"/>
+            <!-- Petits cadeaux au pied -->
+            <g>
+                <rect x="24" y="136" width="22" height="18" rx="2" fill="#c62828"/>
+                <rect x="33" y="136" width="4" height="18" fill="#f6d365"/>
+                <rect x="24" y="143" width="22" height="4" fill="#f6d365"/>
+            </g>
+            <g>
+                <rect x="74" y="138" width="20" height="16" rx="2" fill="#ad1457"/>
+                <rect x="82" y="138" width="4" height="16" fill="#ffe082"/>
+                <rect x="74" y="144" width="20" height="3.5" fill="#ffe082"/>
+            </g>
+            <g>
+                <rect x="52" y="142" width="18" height="13" rx="2" fill="#f6d365"/>
+                <rect x="59.5" y="142" width="3" height="13" fill="#c62828"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Contenu principal -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24">
+
+        <!-- En-tête festif et chaleureux -->
+        <header class="text-center mb-12 sm:mb-16">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-amber-300/30 text-amber-200 text-xs sm:text-sm tracking-widest uppercase mb-6 backdrop-blur-sm">
+                <span>✨</span>
+                <span>Édition Spéciale Groupe Facebook</span>
+                <span>✨</span>
+            </div>
+
+            <h1 class="font-script text-5xl sm:text-7xl md:text-8xl gold-text leading-[1.45] px-4 py-3 mb-2 overflow-visible">
+                Joyeux Noël la Classe !
+            </h1>
+
+            <p class="font-serif-elegant italic text-lg sm:text-2xl text-amber-100/90 leading-relaxed px-3 py-2 mb-5 overflow-visible">
+                32 étoiles réunies pour un Noël inoubliable • 2026
+            </p>
+
+            <p class="max-w-2xl mx-auto text-sm sm:text-base text-rose-100/85 font-light leading-loose mb-10 px-4 py-2 overflow-visible">
+                Que cette nuit de Noël illumine nos cœurs autant que nos rires dans le groupe.
+                Clique sur les ballons pour les faire éclater… et retrouve ton prénom ci-dessous pour découvrir ton message !
+            </p>
+
+            <p id="countdown" class="text-amber-200 font-medium mb-6"></p>
+
+            <!-- Boutons d'action festifs -->
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <button id="magic-rain-btn" class="group relative inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-medium text-sm sm:text-base text-[#1f0a14] bg-gradient-to-r from-[#f6d365] via-[#ffe699] to-[#d4af37] shadow-[0_0_25px_rgba(246,211,101,0.45)] hover:shadow-[0_0_38px_rgba(246,211,101,0.75)] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                    <span class="text-lg transition-transform duration-300 group-hover:rotate-12">✨</span>
+                    <span>Pluie de magie</span>
+                    <span class="text-lg transition-transform duration-300 group-hover:-rotate-12">🎉</span>
+                </button>
+
+                <button id="release-balloons-btn" class="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full font-medium text-sm sm:text-base text-amber-100 glass-card hover:text-amber-200 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                    <span class="text-lg transition-transform duration-300 group-hover:-translate-y-1">🎈</span>
+                    <span>Lâcher des ballons</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Barre de recherche -->
+        <section class="max-w-md mx-auto mb-10">
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-amber-200/70">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </span>
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Trouve ton nom..."
+                    class="search-input w-full pl-12 pr-10 py-3.5 rounded-full bg-white/10 border border-amber-300/30 text-amber-50 placeholder-amber-100/50 backdrop-blur-md transition-all duration-300 text-sm sm:text-base"
+                    autocomplete="off"
+                />
+                <button id="clear-search-btn" class="hidden absolute inset-y-0 right-0 pr-4 flex items-center text-amber-200/70 hover:text-amber-100 cursor-pointer" title="Effacer">
+                    ✕
+                </button>
+            </div>
+            <p id="results-count" class="text-center text-xs text-amber-200/60 mt-3">
+                32 étoiles de la classe réunies
+            </p>
+        </section>
+
+        <!-- Grille des 32 élèves -->
+        <section id="students-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-5">
+            <!-- Généré dynamiquement par JavaScript -->
+        </section>
+
+        <!-- Message si aucun résultat -->
+        <div id="no-results" class="hidden text-center py-12">
+            <p class="text-3xl mb-2">❄️</p>
+            <p class="text-amber-100/80 text-base">Aucun prénom trouvé pour cette recherche.</p>
+            <p class="text-amber-200/50 text-sm mt-1">Essaie un autre nom ou efface la recherche.</p>
+        </div>
+
+        <!-- Pied de page doux -->
+        <footer class="mt-20 text-center border-t border-amber-300/15 pt-8">
+            <p class="font-script text-3xl text-amber-200/90 mb-1">Avec toute mon amitié</p>
+            <p class="text-xs sm:text-sm text-rose-100/60">
+                Fait avec ❤️ pour notre belle classe • Joyeuses fêtes de fin d’année 2026
+            </p>
+        </footer>
+    </main>
+
+    <!-- Lecteur de musique -->
+    <div id="player" class="fixed right-3 z-50 w-60 rounded-2xl glass-card text-amber-100 px-3 py-2">
+        <div class="flex items-center gap-2">
+            <div id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <p id="song-title" class="flex-1 truncate text-xs" aria-live="polite">Vive le vent</p>
+        </div>
+        <div class="flex items-center justify-between">
+            <button id="prev-btn" aria-label="Chant précédent">⏮</button>
+            <button id="music-toggle-btn" aria-label="Lecture ou pause" class="bg-amber-300/20">▶</button>
+            <button id="next-btn" aria-label="Chant suivant">⏭</button>
+            <button id="sfx-btn" aria-label="Activer ou couper les bruitages" aria-pressed="true">🔔</button>
+            <input id="volume" type="range" min="0" max="100" value="80" aria-label="Volume" class="w-16">
+        </div>
+    </div>
+
+    <!-- Écran d'accueil -->
+    <div id="intro" class="fixed inset-0 flex flex-col items-center justify-center gap-4 p-6 text-center" style="z-index:55;background:radial-gradient(circle at 50% 35%,#3b0d1f,#090d24 75%)">
+        <p class="text-6xl pulse-heart">🎁</p>
+        <p class="font-script text-5xl gold-text">Un cadeau pour la classe</p>
+        <button id="enter-sound" class="px-8 py-4 rounded-full font-semibold text-[#1f0a14] bg-gradient-to-r from-[#f6d365] via-[#ffe699] to-[#d4af37] cursor-pointer">Ouvrir avec la musique 🎶</button>
+        <button id="enter-mute" class="text-sm text-amber-100/70 underline cursor-pointer">Ouvrir sans le son</button>
+    </div>
+
+    <!-- Modal / Popup personnalisé pour chaque élève -->
+    <div id="student-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+        <div class="modal-content relative w-full max-w-md rounded-3xl p-6 sm:p-8 text-center bg-gradient-to-b from-[#2b0f22]/95 to-[#120d26]/95 border border-amber-300/40 shadow-[0_0_50px_rgba(246,211,101,0.22)]">
+            <!-- Bouton fermer -->
+            <button id="close-modal-btn" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-amber-100 flex items-center justify-center transition-colors cursor-pointer" aria-label="Fermer">
+                ✕
+            </button>
+
+            <!-- Décoration supérieure -->
+            <div class="flex justify-center items-center gap-3 text-2xl mb-3">
+                <span class="animate-pulse">✨</span>
+                <span class="text-4xl pulse-heart">❤️</span>
+                <span class="animate-pulse">✨</span>
+            </div>
+
+            <p class="text-xs uppercase tracking-widest text-amber-300/80 mb-1">Pour toi</p>
+            <h2 id="modal-student-name" class="font-script text-4xl sm:text-5xl gold-text leading-[1.5] px-5 py-3 mb-2 overflow-visible">
+                Prénom
+            </h2>
+
+            <div class="w-16 h-0.5 bg-gradient-to-r from-transparent via-amber-300/70 to-transparent mx-auto mb-5"></div>
+
+            <p id="modal-student-message" class="font-serif-elegant italic text-base sm:text-lg text-amber-50/90 leading-loose px-2 py-1 mb-7 overflow-visible">
+                Message de Noël...
+            </p>
+
+            <button id="modal-thanks-btn" class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-medium text-sm sm:text-base text-[#1f0a14] bg-gradient-to-r from-[#f6d365] via-[#ffe699] to-[#d4af37] shadow-[0_0_20px_rgba(246,211,101,0.4)] hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                <span>Merci !</span>
+                <span>🎉</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+         * 1. DONNÉES DES 32 ÉLÈVES (Avec les petits mots perso et le badge unique)
+         * ========================================================================= */
+        const students = [
+            { name: "Christian", message: "Joyeux Noël Christian ! Que cette fête t'apporte autant de réussite, de santé et de belles surprises que tu le mérites." },
+            { name: "Antoine", badge: "Créateur ✨", message: "Joyeux Noël à moi-même (Antoine) ! Fier de partager cette belle aventure et ce petit cadeau digital avec toute la classe. Merci à chacun de rendre ce groupe si vivant !" },
+            { name: "Farel", message: "Joyeux Noël Farel, alias « le chouchou 2.0 » ! On a beau te taquiner parce que tu as détrôné Michel, mais c'est parce qu'on t'adore. Passe d'excellentes fêtes !" },
+            { name: "Michel", message: "Joyeux Noël « chouchou Michel » ! L'original, l'indétrônable (même si Farel te fait de la concurrence). Que ton Noël soit rempli de joie et de bons plats !" },
+            { name: "Sylvestre", message: "Joyeux Noël Sylvestre, le détenteur officiel d'un PC de lycéen ! En espérant que le Père Noël t'apporte une bête de course... ou au moins une batterie qui tient la journée. Bonnes fêtes !" },
+            { name: "Vivien", message: "Joyeux Noël Vivien, le gars avec les fesses les plus célèbres de la classe ! Reste toujours aussi drôle et bonne fête de fin d'année à toi." },
+            { name: "Monel", message: "Joyeux Noël Monel ! Que la magie de Noël illumine ton chemin et que cette nouvelle année t'apporte tout ce que tu souhaites." },
+            { name: "Frédéric", message: "Joyeux Noël Frédéric ! Merci pour ta bonne humeur dans la classe. Je te souhaite des fêtes chaleureuses et pleines de bonheur." },
+            { name: "Chakirou", message: "Joyeux Noël Chakirou ! Que cette belle saison de fêtes t'offre paix, réussite et de grands moments de rire avec tes proches." },
+            { name: "Caliel", message: "Joyeux Noël Caliel ! Profite bien de ces moments magiques et que 2027 soit une année brillante pour toi." },
+            { name: "Peace", message: "Joyeux Noël Peace ! Que ton prénom soit le reflet de tes fêtes : beaucoup de paix, de douceur et d'amour autour de toi." },
+            { name: "Ange", message: "Joyeux Noël Ange ! Continue de rayonner de gentillesse dans la classe. Je te souhaite des fêtes absolument féeriques !" },
+            { name: "Jacqueline", message: "Joyeux Noël Jacqueline ! Que cette fête soit remplie d'étincelles, de sourires et de beaux souvenirs avec ceux que tu aimes." },
+            { name: "Patience", message: "Joyeux Noël Patience ! Que cette fête t'apporte autant de douceur, de rires et de belles surprises que tu le mérites. Passe de superbes fêtes !" },
+            { name: "Sergio", message: "Joyeux Noël Sergio ! Ambiance, rires et réussite au programme pour toi en cette fin d'année. Très belles fêtes !" },
+            { name: "Paulin", message: "Joyeux Noël Paulin ! Je te souhaite un Noël doux et lumineux, entouré des personnes qui comptent pour toi." },
+            { name: "Amen", message: "Joyeux Noël Amen ! Que toutes tes prières et tes projets les plus chers se réalisent. Excellentes fêtes de fin d'année !" },
+            { name: "Charles", message: "Joyeux Noël Charles ! Merci d'être un camarade aussi cool. Profite à fond de cette magie de Noël !" },
+            { name: "Johann", message: "Joyeux Noël Johann ! Que les étoiles de Noël éclairent tes ambitions pour la nouvelle année. Bonnes fêtes !" },
+            { name: "Audrey", message: "Joyeux Noël Audrey, toujours avec un large sourire ! Ne change rien, ta joie de vivre illumine toute la classe. Passe de merveilleuses fêtes !" },
+            { name: "Ezéchiel", message: "Joyeux Noël Ezéchiel ! Force, santé et succès dans tous tes projets. Très belles fêtes de Noël !" },
+            { name: "Chancelle", message: "Joyeux Noël Chancelle, petite mais tellement intelligente ! La preuve que le talent ne se mesure pas à la taille. Joyeuses fêtes et continue de briller !" },
+            { name: "Glawdys", message: "Joyeux Noël Glawdys ! Que cette fête t'apporte beaucoup de douceur, de rires et de magnifiques surprises." },
+            { name: "Fréjus", message: "Joyeux Noël Fréjus ! Je te souhaite des fêtes mémorables et une année 2027 couronnée de succès." },
+            { name: "Yannick", message: "Joyeux Noël Yannick ! Que la magie de Noël opère pour toi et t'apporte santé, joie et prospérité." },
+            { name: "Arnaud H.", message: "Joyeux Noël Arnaud H. ! Un des deux Arnaud de choc de la classe. Passe de superbes fêtes remplies de bonne humeur !" },
+            { name: "Arnaud A.", message: "Joyeux Noël Arnaud A. ! L'autre Arnaud incontournable de notre équipe. Je te souhaite un merveilleux Noël !" },
+            { name: "Bernadin", message: "Joyeux Noël Bernadin ! Que cette fête soit synonyme de joie, de partage et de belles victoires pour toi." },
+            { name: "Youssir", message: "Joyeux Noël Youssir, « le rougeau » ! Toujours unique en son genre dans la classe. Que ton Noël soit aussi rayonnant que ton teint !" },
+            { name: "Aquilas", message: "Joyeux Noël Aquilas ! Vole haut vers tes rêves en 2027. Très belles fêtes de fin d'année !" },
+            { name: "Alexis", message: "Joyeux Noël Alexis, « notre pasteur » ! Merci de veiller spirituellement sur la troupe (on en a bien besoin parfois !). Que Dieu te bénisse abondamment en ces fêtes !" },
+            { name: "Ghislain", message: "Joyeux Noël Ghislain ! Heureux de t'avoir parmi nos 32 étoiles. Passe un Noël exceptionnel entouré de bonheur !" }
+        ];
+
+        /* =========================================================================
+         * 2. GUIRLANDE LUMINEUSE
+         * ========================================================================= */
+        function initFairyLights() {
+            const container = document.getElementById('fairy-lights');
+            const colors = ['gold', 'rose', 'warm', 'red'];
+            const count = Math.max(12, Math.floor(window.innerWidth / 70));
+            for (let i = 0; i < count; i++) {
+                const bulb = document.createElement('div');
+                bulb.className = `bulb ${colors[i % colors.length]}`;
+                container.appendChild(bulb);
+            }
+        }
+
+        /* =========================================================================
+         * 3. NEIGE & CONFETTIS / PLUIE DE MAGIE XXL
+         * ========================================================================= */
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+
+        let snowflakes = [];
+        let confettiParticles = [];
+
+        function resizeSnowCanvas() {
+            snowCanvas.width = window.innerWidth;
+            snowCanvas.height = window.innerHeight;
+        }
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        function createSnowflakes() {
+            snowflakes = [];
+            const count = Math.min(110, Math.floor(window.innerWidth / 12));
+            for (let i = 0; i < count; i++) {
+                snowflakes.push({
+                    x: Math.random() * snowCanvas.width,
+                    y: Math.random() * snowCanvas.height,
+                    r: Math.random() * 2.6 + 0.8,
+                    speedY: Math.random() * 0.8 + 0.35,
+                    speedX: Math.random() * 0.5 - 0.25,
+                    opacity: Math.random() * 0.6 + 0.25
+                });
+            }
+        }
+
+        function animateSnow() {
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            snowflakes.forEach((f) => {
+                snowCtx.beginPath();
+                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                snowCtx.fillStyle = `rgba(255, 248, 225, ${f.opacity})`;
+                snowCtx.fill();
+
+                f.y += f.speedY;
+                f.x += f.speedX;
+                if (f.y > snowCanvas.height) {
+                    f.y = -5;
+                    f.x = Math.random() * snowCanvas.width;
+                }
+                if (f.x > snowCanvas.width) f.x = 0;
+                if (f.x < 0) f.x = snowCanvas.width;
+            });
+            requestAnimationFrame(animateSnow);
+        }
+
+        function spawnConfettiBurst(x, y, amount = 35, isRain = false) {
+            const colors = ['#f6d365', '#ffe082', '#ff8a9e', '#ff5252', '#fff3c4', '#d4af37', '#ce93d8'];
+            for (let i = 0; i < amount; i++) {
+                confettiParticles.push({
+                    x: x !== null ? x : Math.random() * confettiCanvas.width,
+                    y: y !== null ? y : -15 - Math.random() * 120,
+                    size: Math.random() * 7 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedX: isRain ? (Math.random() - 0.5) * 4.5 : (Math.random() - 0.5) * 12,
+                    speedY: isRain ? Math.random() * 5 + 3 : (Math.random() - 0.8) * 12,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 10,
+                    gravity: isRain ? 0.08 : 0.25,
+                    opacity: 1,
+                    shape: Math.random() > 0.4 ? 'rect' : 'circle'
+                });
+            }
+        }
+
+        function triggerMagicRain() {
+            // Pluie de magie XXL en plusieurs vagues
+            for (let wave = 0; wave < 5; wave++) {
+                setTimeout(() => {
+                    spawnConfettiBurst(null, null, 75, true);
+                }, wave * 380);
+            }
+        }
+
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let i = confettiParticles.length - 1; i >= 0; i--) {
+                const p = confettiParticles[i];
+                p.speedY += p.gravity;
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.rotation += p.rotationSpeed;
+                if (p.y > confettiCanvas.height - 60) {
+                    p.opacity -= 0.03;
+                }
+
+                if (p.opacity <= 0 || p.y > confettiCanvas.height + 40) {
+                    confettiParticles.splice(i, 1);
+                    continue;
+                }
+
+                confettiCtx.save();
+                confettiCtx.globalAlpha = Math.max(0, p.opacity);
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate((p.rotation * Math.PI) / 180);
+                confettiCtx.fillStyle = p.color;
+                if (p.shape === 'rect') {
+                    confettiCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+                } else {
+                    confettiCtx.beginPath();
+                    confettiCtx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                    confettiCtx.fill();
+                }
+                confettiCtx.restore();
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+
+        /* =========================================================================
+         * 4. BALLONS FLOTTANTS INTERACTIFS & LÂCHER XXL
+         * ========================================================================= */
+        const balloonsLayer = document.getElementById('balloons-layer');
+        const balloonColors = [
+            '#e57373', '#f06292', '#f6d365', '#ffb74d', '#ba68c8', '#d4af37', '#ff8a9e'
+        ];
+
+        function spawnBalloon(customLeft = null) {
+            const b = document.createElement('div');
+            b.className = 'balloon';
+            const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+            b.style.backgroundColor = color;
+            b.style.color = color;
+            b.style.left = `${customLeft !== null ? customLeft : Math.random() * 92 + 2}%`;
+            const duration = Math.random() * 7 + 9;
+            b.style.animationDuration = `${duration}s`;
+            const scale = Math.random() * 0.4 + 0.78;
+            b.style.width = `${54 * scale}px`;
+            b.style.height = `${68 * scale}px`;
+
+            b.addEventListener('click', (e) => {
+                const rect = b.getBoundingClientRect();
+                spawnConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 28, false);
+                b.remove();
+                Sound.pop();
+            });
+
+            balloonsLayer.appendChild(b);
+            setTimeout(() => {
+                if (b.parentNode) b.remove();
+            }, duration * 1000 + 200);
+        }
+
+        function releaseBalloonsVolley() {
+            // Lâcher de ballons XXL (40 ballons)
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    spawnBalloon(Math.random() * 94 + 1);
+                }, i * 110);
+            }
+        }
+
+        /* =========================================================================
+         * 5. TRAÎNEAU DU PÈRE NOËL
+         * ========================================================================= */
+        function launchSantaSleigh() {
+            const sleigh = document.getElementById('santa-sleigh');
+            if (!sleigh) return;
+            sleigh.classList.remove('flying');
+            void sleigh.offsetWidth; // relance l'animation CSS
+            sleigh.classList.add('flying');
+            Sound.sleigh();
+        }
+
+        /* =========================================================================
+         * 6. GRILLE DES ÉLÈVES, RECHERCHE & MODAL PERSONNALISÉ
+         * ========================================================================= */
+        const studentsGrid = document.getElementById('students-grid');
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        const resultsCount = document.getElementById('results-count');
+        const noResults = document.getElementById('no-results');
+
+        const studentModal = document.getElementById('student-modal');
+        const modalName = document.getElementById('modal-student-name');
+        const modalMessage = document.getElementById('modal-student-message');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalThanksBtn = document.getElementById('modal-thanks-btn');
+
+        const cardIcons = ['⭐', '🎄', '🎁', '❄️', '🔔', '✨', '❤️', '🌟', '🎀', '🕯️'];
+
+        const simplify = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+        let seen = new Set();
+        try { seen = new Set(JSON.parse(localStorage.getItem('noel-vus')) || []); } catch (e) {}
+
+        function renderStudents(filter = '') {
+            const query = simplify(filter.trim());
+            const filtered = students.filter((s) => simplify(s.name).includes(query));
+
+            studentsGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                noResults.classList.remove('hidden');
+                resultsCount.textContent = '0 résultat';
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            resultsCount.textContent = query
+                ? `${filtered.length} étoile${filtered.length > 1 ? 's' : ''} trouvée${filtered.length > 1 ? 's' : ''}`
+                : `${students.length} étoiles de la classe réunies`;
+
+            filtered.forEach((student, index) => {
+                const icon = cardIcons[index % cardIcons.length];
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'relative glass-card rounded-2xl p-4 sm:p-5 h-28 sm:h-32 w-full text-center flex flex-col items-center justify-center gap-1.5 cursor-pointer group focus:outline-none focus:ring-2 focus:ring-amber-300/60';
+                if (seen.has(student.name)) card.classList.add('card-seen');
+                card.innerHTML = `
+                    ${student.badge ? `<span class="absolute top-2 right-2 text-[10px] sm:text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-300/20 text-amber-200 border border-amber-300/40 whitespace-nowrap">${student.badge}</span>` : ''}
+                    <span class="text-xl sm:text-2xl transition-transform duration-300 group-hover:scale-125">${seen.has(student.name) ? '💌' : icon}</span>
+                    <span class="text-base sm:text-lg font-medium text-amber-100 leading-snug px-2 max-w-full truncate">${student.name}</span>
+                `;
+                card.addEventListener('click', () => openStudentModal(student));
+                studentsGrid.appendChild(card);
+            });
+        }
+
+        function openStudentModal(student) {
+            modalName.textContent = student.name;
+            modalMessage.textContent = student.message;
+            studentModal.classList.add('active');
+            Sound.open();
+            seen.add(student.name);
+            try { localStorage.setItem('noel-vus', JSON.stringify([...seen])); } catch (e) {}
+            renderStudents(searchInput.value);
+            spawnConfettiBurst(window.innerWidth / 2, window.innerHeight / 2, 40, false);
+        }
+
+        function closeStudentModal() {
+            studentModal.classList.remove('active');
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', !val);
+            renderStudents(val);
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderStudents('');
+            searchInput.focus();
+        });
+
+        closeModalBtn.addEventListener('click', closeStudentModal);
+        modalThanksBtn.addEventListener('click', () => {
+            spawnConfettiBurst(window.innerWidth / 2, window.innerHeight / 2, 45, false);
+            closeStudentModal();
+        });
+        studentModal.addEventListener('click', (e) => {
+            if (e.target === studentModal) closeStudentModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && studentModal.classList.contains('active')) {
+                closeStudentModal();
+            }
+        });
+
+        /* =========================================================================
+         * 7. ORCHESTRE DE NOËL (Web Audio API, sans fichier externe)
+         *    Boîte à musique, nappes, basse, grelots, réverbération, bruitages
+         * ========================================================================= */
+        const Sound = (() => {
+            let ctx, master, musicBus, sfxBus, reverbIn, noiseBuf, analyser;
+            let volume = 0.8, sfxOn = true, playing = false, timer = null;
+            let songIndex = 0, events = [], pos = 0, loopStart = 0;
+
+            const SEMI = { C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, 'A#': 10, B: 11 };
+            const hz = (n) => {
+                const [, name, oct] = n.match(/^([A-G]#?)(\d)$/);
+                return 440 * Math.pow(2, (SEMI[name] + (Number(oct) + 1) * 12 - 69) / 12);
+            };
+            const CHORDS = {
+                C: ['C', 'E', 'G'], F: ['F', 'A', 'C'], G: ['G', 'B', 'D'], D7: ['D', 'F#', 'C'],
+                G7: ['G', 'B', 'F'], D: ['D', 'F#', 'A'], A7: ['A', 'C#', 'G'], B7: ['B', 'D#', 'A'], Em: ['E', 'G', 'B']
+            };
+
+            // Mélodies traditionnelles : "note:durée en temps" (R = silence)
+            const SONGS = [
+                {
+                    title: 'Vive le vent', bpm: 112, beats: 4, groove: true, octave: 0,
+                    chords: 'C C C C F C D7 G C C C C F C G7 C',
+                    melody: `E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4
+                             F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2
+                             E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4
+                             F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 G5:1 G5:1 F5:1 D5:1 C5:4`
+                },
+                {
+                    title: 'Douce nuit', bpm: 78, beats: 3, groove: false, octave: 0,
+                    chords: 'C C C C G G C C F F C C F F C C G G C C C G7 C C',
+                    melody: `G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3
+                             A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3
+                             A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3
+                             D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:3 R:3`
+                },
+                {
+                    title: 'Nous vous souhaitons un joyeux Noël', bpm: 138, beats: 3, groove: true, octave: 1, pickup: 1,
+                    chords: 'G C A7 D B7 Em C D G C A7 D B7 Em C D',
+                    melody: `D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1
+                             B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:2 D4:1 G4:1 G4:.5 A4:.5 G4:.5 F#4:.5 E4:1 E4:1 E4:1 A4:1 A4:.5 B4:.5 A4:.5 G4:.5 F#4:1 D4:1 D4:1
+                             B4:1 B4:.5 C5:.5 B4:.5 A4:.5 G4:1 E4:1 D4:.5 D4:.5 E4:1 A4:1 F#4:1 G4:2 R:1`
+                }
+            ];
+
+            // Transforme un chant en liste d'évènements datés (en temps)
+            function compile(song) {
+                const list = [];
+                let t = 0;
+                song.melody.trim().split(/\s+/).forEach((tok) => {
+                    const [n, d] = tok.split(':');
+                    if (n !== 'R') list.push({ t, type: 'bell', f: hz(n) * Math.pow(2, song.octave), d: Number(d) });
+                    t += Number(d);
+                });
+                const offset = song.pickup || 0;
+                song.chords.split(' ').forEach((name, bar) => {
+                    const start = offset + bar * song.beats;
+                    const notes = CHORDS[name];
+                    list.push({ t: start, type: 'pad', f: notes.map((x) => hz(x + '4')), d: song.beats });
+                    list.push({ t: start, type: 'bass', f: hz(notes[0] + '2'), d: 1.6 });
+                    if (song.beats === 4) list.push({ t: start + 2, type: 'bass', f: hz(notes[2] + '2'), d: 1.4 });
+                    // Arpège de harpe léger
+                    for (let b = 0; b < song.beats; b++) {
+                        list.push({ t: start + b + 0.5, type: 'harp', f: hz(notes[b % 3] + '5') });
+                        if (song.groove) {
+                            list.push({ t: start + b, type: 'jingle', v: b % 2 ? 0.07 : 0.04 });
+                            list.push({ t: start + b + 0.5, type: 'jingle', v: 0.025 });
+                        }
+                    }
+                });
+                list.sort((a, b) => a.t - b.t);
+                list.length_beats = offset + song.chords.split(' ').length * song.beats + 1;
+                return list;
+            }
+
+            function init(context) {
+                if (ctx) return;
+                ctx = context || new (window.AudioContext || window.webkitAudioContext)();
+                const comp = ctx.createDynamicsCompressor();
+                comp.threshold.value = -16; comp.ratio.value = 3.5; comp.attack.value = 0.005; comp.release.value = 0.25;
+                analyser = ctx.createAnalyser();
+                analyser.fftSize = 64;
+                master = ctx.createGain(); master.gain.value = volume;
+                const boost = ctx.createGain(); boost.gain.value = 2.6;
+                master.connect(boost); boost.connect(comp); comp.connect(analyser); analyser.connect(ctx.destination);
+
+                musicBus = ctx.createGain(); musicBus.connect(master);
+                sfxBus = ctx.createGain(); sfxBus.gain.value = sfxOn ? 1 : 0; sfxBus.connect(master);
+
+                // Réverbération "grande salle" : réponse impulsionnelle générée
+                const len = Math.floor(ctx.sampleRate * 2.6);
+                const ir = ctx.createBuffer(2, len, ctx.sampleRate);
+                for (let c = 0; c < 2; c++) {
+                    const data = ir.getChannelData(c);
+                    let last = 0;
+                    for (let i = 0; i < len; i++) {
+                        last = last * 0.45 + (Math.random() * 2 - 1) * 0.55;
+                        data[i] = last * Math.pow(1 - i / len, 3);
+                    }
+                }
+                const conv = ctx.createConvolver(); conv.buffer = ir;
+                const wet = ctx.createGain(); wet.gain.value = 0.32;
+                reverbIn = ctx.createGain(); reverbIn.connect(conv); conv.connect(wet); wet.connect(master);
+
+                noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+                const nd = noiseBuf.getChannelData(0);
+                for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+            }
+
+            function out(node, bus, pan = 0, send = 0.5) {
+                let tail = node;
+                if (ctx.createStereoPanner) {
+                    const p = ctx.createStereoPanner(); p.pan.value = pan; node.connect(p); tail = p;
+                }
+                tail.connect(bus);
+                const s = ctx.createGain(); s.gain.value = send; tail.connect(s); s.connect(reverbIn);
+            }
+
+            function tone(f, t, { type = 'sine', vol = 0.1, attack = 0.005, decay = 1, bus = musicBus, pan = 0, send = 0.5, to = null }) {
+                const o = ctx.createOscillator(), g = ctx.createGain();
+                o.type = type;
+                o.frequency.setValueAtTime(f, t);
+                if (to) o.frequency.exponentialRampToValueAtTime(to, t + decay);
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.linearRampToValueAtTime(vol, t + attack);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+                o.connect(g); out(g, bus, pan, send);
+                o.start(t); o.stop(t + attack + decay + 0.05);
+            }
+
+            function noise(t, { freq = 7000, q = 1, vol = 0.1, decay = 0.08, type = 'bandpass', bus = musicBus, pan = 0, send = 0.25 }) {
+                const src = ctx.createBufferSource(), flt = ctx.createBiquadFilter(), g = ctx.createGain();
+                src.buffer = noiseBuf; flt.type = type; flt.frequency.value = freq; flt.Q.value = q;
+                g.gain.setValueAtTime(vol, t);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+                src.connect(flt); flt.connect(g); out(g, bus, pan, send);
+                src.start(t, Math.random() * 0.5); src.stop(t + decay + 0.02);
+            }
+
+            // Célesta : fondamentale + partiels qui s'éteignent plus vite
+            function bell(f, t, vol = 0.17, bus = musicBus) {
+                const pan = Math.random() * 0.3 - 0.15;
+                tone(f, t, { vol, decay: 1.6, bus, pan });
+                tone(f * 2, t, { vol: vol * 0.28, decay: 0.8, bus, pan });
+                tone(f * 3.01, t, { vol: vol * 0.1, decay: 0.4, bus, pan });
+                tone(f * 5.4, t, { vol: vol * 0.05, decay: 0.12, bus, pan });
+            }
+
+            function jingle(t, vol, bus = musicBus) {
+                noise(t, { freq: 8200, q: 2.5, vol: vol * 1.6, decay: 0.11, bus, pan: 0.35 });
+                [4186, 5274, 6645].forEach((f) => tone(f * (1 + Math.random() * 0.02), t, { vol: vol * 0.12, decay: 0.09, bus, pan: 0.35 }));
+            }
+
+            function play(ev, t, beat) {
+                if (ev.type === 'bell') bell(ev.f, t);
+                else if (ev.type === 'harp') tone(ev.f, t, { type: 'triangle', vol: 0.025, decay: 0.7, pan: -0.45 });
+                else if (ev.type === 'bass') tone(ev.f, t, { type: 'triangle', vol: 0.13, attack: 0.02, decay: ev.d * beat, send: 0.15 });
+                else if (ev.type === 'jingle') jingle(t, ev.v);
+                else if (ev.type === 'pad') {
+                    const dur = ev.d * beat;
+                    ev.f.forEach((f, i) => [-5, 5].forEach((cents) => {
+                        tone(f * Math.pow(2, cents / 1200), t, { vol: 0.016, attack: dur * 0.35, decay: dur * 0.85, pan: (i - 1) * 0.5, send: 0.6 });
+                    }));
+                }
+            }
+
+            // Planificateur : programme les notes un peu à l'avance (rythme stable)
+            function schedule() {
+                const song = SONGS[songIndex], beat = 60 / song.bpm;
+                const horizon = ctx.currentTime + (document.hidden ? 1.5 : 0.25);
+                while (loopStart + events[pos].t * beat < horizon) {
+                    const when = loopStart + events[pos].t * beat;
+                    if (when > ctx.currentTime - 0.05) play(events[pos], Math.max(when, ctx.currentTime), beat);
+                    pos++;
+                    if (pos >= events.length) {
+                        // Enchaîne automatiquement sur le chant suivant
+                        loopStart += (events.length_beats + 1) * beat;
+                        load((songIndex + 1) % SONGS.length);
+                        api.onChange();
+                        break;
+                    }
+                }
+            }
+
+            function load(i) { songIndex = i; events = compile(SONGS[i]); pos = 0; }
+
+            function fade(to, secs) {
+                const g = musicBus.gain;
+                g.cancelScheduledValues(ctx.currentTime);
+                g.setValueAtTime(g.value, ctx.currentTime);
+                g.linearRampToValueAtTime(to, ctx.currentTime + secs);
+            }
+
+            function wake() {
+                init();
+                if (navigator.audioSession) navigator.audioSession.type = 'playback'; // iPhone en mode silencieux
+                if (ctx.state !== 'running') ctx.resume();
+            }
+
+            // Changement de chant : nouveau bus pour couper net les notes en cours
+            function restart(i) {
+                const old = musicBus;
+                old.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.04);
+                setTimeout(() => old.disconnect(), 3000);
+                musicBus = ctx.createGain(); musicBus.connect(master);
+                load(i);
+                loopStart = ctx.currentTime + 0.15;
+            }
+
+            const api = {
+                onChange() {},
+                get playing() { return playing; },
+                get title() { return SONGS[songIndex].title; },
+                get sfxOn() { return sfxOn; },
+                get analyser() { return analyser; },
+                start() {
+                    wake();
+                    if (playing) return;
+                    playing = true;
+                    restart(songIndex);
+                    timer = setInterval(schedule, 40);
+                    api.onChange();
+                },
+                stop() {
+                    if (!playing) return;
+                    playing = false;
+                    clearInterval(timer);
+                    fade(0.0001, 0.25);
+                    api.onChange();
+                },
+                toggle() { playing ? api.stop() : api.start(); },
+                skip(step) {
+                    const next = (songIndex + step + SONGS.length) % SONGS.length;
+                    if (playing) restart(next); else songIndex = next;
+                    api.onChange();
+                },
+                setVolume(v) { volume = v; if (master) master.gain.setTargetAtTime(v, ctx.currentTime, 0.03); },
+                toggleSfx() { sfxOn = !sfxOn; if (sfxBus) sfxBus.gain.value = sfxOn ? 1 : 0; api.onChange(); },
+
+                /* Bruitages */
+                pop() {
+                    if (!sfxOn) return; wake(); const t = ctx.currentTime;
+                    noise(t, { freq: 1600, q: 0.8, vol: 0.5, decay: 0.07, bus: sfxBus });
+                    tone(520, t, { vol: 0.25, decay: 0.12, to: 90, bus: sfxBus });
+                },
+                open() {
+                    if (!sfxOn) return; wake(); const t = ctx.currentTime;
+                    ['C5', 'E5', 'G5', 'C6'].forEach((n, i) => bell(hz(n), t + i * 0.07, 0.09, sfxBus));
+                },
+                magic() {
+                    if (!sfxOn) return; wake(); const t = ctx.currentTime;
+                    ['C6', 'D6', 'E6', 'G6', 'A6', 'C7', 'D7', 'E7'].forEach((n, i) => {
+                        bell(hz(n), t + i * 0.09, 0.06, sfxBus);
+                        bell(hz(n), t + 0.9 + i * 0.06, 0.03, sfxBus);
+                    });
+                },
+                whoosh() {
+                    if (!sfxOn) return; wake(); const t = ctx.currentTime;
+                    for (let i = 0; i < 12; i++) tone(300 + Math.random() * 300, t + i * 0.09, { vol: 0.04, decay: 0.18, to: 1100, bus: sfxBus, pan: Math.random() - 0.5 });
+                },
+                sleigh() {
+                    if (!sfxOn || !ctx || ctx.state !== 'running' || document.hidden) return;
+                    const t = ctx.currentTime;
+                    for (let i = 0; i < 16; i++) jingle(t + i * 0.16, 0.06 * Math.sin((i + 1) / 17 * Math.PI), sfxBus);
+                },
+                _test: { init, compile, play, SONGS }
+            };
+            document.addEventListener('visibilitychange', () => {
+                if (!ctx) return;
+                if (document.hidden) ctx.suspend(); else ctx.resume();
+            });
+            return api;
+        })();
+
+        /* Lecteur */
+        const $ = (id) => document.getElementById(id);
+        const playBtn = $('music-toggle-btn');
+        Sound.onChange = () => {
+            playBtn.textContent = Sound.playing ? '⏸' : '▶';
+            $('song-title').textContent = Sound.title;
+            $('sfx-btn').textContent = Sound.sfxOn ? '🔔' : '🔕';
+            $('sfx-btn').setAttribute('aria-pressed', Sound.sfxOn);
+            $('player').classList.toggle('playing', Sound.playing);
+        };
+        playBtn.addEventListener('click', () => Sound.toggle());
+        $('prev-btn').addEventListener('click', () => Sound.skip(-1));
+        $('next-btn').addEventListener('click', () => Sound.skip(1));
+        $('sfx-btn').addEventListener('click', () => Sound.toggleSfx());
+        $('volume').addEventListener('input', (e) => Sound.setVolume(e.target.value / 100));
+
+        const bars = document.querySelectorAll('#eq i');
+        const levels = new Uint8Array(32);
+        (function drawEq() {
+            if (Sound.playing && Sound.analyser) {
+                Sound.analyser.getByteFrequencyData(levels);
+                bars.forEach((b, i) => { b.style.height = `${3 + (levels[1 + i * 3] / 255) * 15}px`; });
+            } else {
+                bars.forEach((b) => { b.style.height = '3px'; });
+            }
+            requestAnimationFrame(drawEq);
+        })();
+
+        /* Écran d'accueil : le premier toucher autorise le son */
+        function enter(withSound) {
+            $('intro').classList.add('gone');
+            if (withSound) { Sound.start(); Sound.magic(); }
+            triggerMagicRain();
+        }
+        $('enter-sound').addEventListener('click', () => enter(true));
+        $('enter-mute').addEventListener('click', () => enter(false));
+
+        /* Compte à rebours jusqu'à minuit (heure du téléphone) */
+        let wasBefore = false;
+        function tick() {
+            const now = new Date(), xmas = new Date(2026, 11, 25);
+            const left = Math.ceil((xmas - now) / 1000);
+            const el = $('countdown');
+            if (left > 0) {
+                wasBefore = true;
+                const d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600);
+                const m = String(Math.floor(left % 3600 / 60)).padStart(2, '0'), s = String(left % 60).padStart(2, '0');
+                el.textContent = `🎄 Noël dans ${d ? d + ' j ' : ''}${h} h ${m} min ${s} s`;
+                setTimeout(tick, 1000);
+            } else {
+                el.textContent = '🎉 C’est Noël ! Joyeux Noël à toute la classe !';
+                if (wasBefore) { triggerMagicRain(); releaseBalloonsVolley(); Sound.magic(); }
+            }
+        }
+        tick();
+
+        /* =========================================================================
+         * INITIALISATION
+         * ========================================================================= */
+        document.getElementById('magic-rain-btn').addEventListener('click', () => { triggerMagicRain(); Sound.magic(); });
+        document.getElementById('release-balloons-btn').addEventListener('click', () => { releaseBalloonsVolley(); Sound.whoosh(); });
+        window.addEventListener('resize', () => {
+            resizeSnowCanvas();
+            resizeConfettiCanvas();
+            createSnowflakes();
+        });
+
+        window.onload = function () {
+            initFairyLights();
+            resizeSnowCanvas();
+            resizeConfettiCanvas();
+            createSnowflakes();
+            animateSnow();
+            animateConfetti();
+            renderStudents();
+
+            // Premiers ballons pour accueillir la classe
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => spawnBalloon(), i * 500);
+            }
+            // Nouveaux ballons en continu
+            setInterval(() => {
+                if (balloonsLayer.children.length < 14) {
+                    spawnBalloon();
+                }
+            }, 2400);
+
+            // Premier passage du Père Noël rapide (3.5s) puis toutes les 22 secondes
+            setTimeout(launchSantaSleigh, 3500);
+            setInterval(launchSantaSleigh, 22000);
+        };
+    </script>
+</body>
+</html>
