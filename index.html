@@ -620,7 +620,6 @@
         <p class="text-6xl pulse-heart">🎁</p>
         <p class="font-script text-5xl gold-text">Un cadeau pour la classe</p>
         <button id="enter-sound" class="px-8 py-4 rounded-full font-semibold text-[#1f0a14] bg-gradient-to-r from-[#f6d365] via-[#ffe699] to-[#d4af37] cursor-pointer">Ouvrir avec la musique 🎶</button>
-        <button id="enter-mute" class="text-sm text-amber-100/70 underline cursor-pointer">Ouvrir sans le son</button>
     </div>
 
     <!-- Modal / Popup personnalisé pour chaque élève -->
@@ -666,7 +665,7 @@
             { name: "Farel", message: "Joyeux Noël Farel, alias « le chouchou 2.0 » ! On a beau te taquiner parce que tu as détrôné Michel, mais c'est parce qu'on t'adore. Passe d'excellentes fêtes !" },
             { name: "Michel", message: "Joyeux Noël « chouchou Michel » ! L'original, l'indétrônable (même si Farel te fait de la concurrence). Que ton Noël soit rempli de joie et de bons plats !" },
             { name: "Sylvestre", message: "Joyeux Noël Sylvestre, le détenteur officiel d'un PC de lycéen ! En espérant que le Père Noël t'apporte une bête de course... ou au moins une batterie qui tient la journée. Bonnes fêtes !" },
-            { name: "Vivien", message: "Joyeux Noël Vivien, le gars avec les fesses les plus célèbres de la classe ! Reste toujours aussi drôle et bonne fête de fin d'année à toi." },
+            { name: "Vivien", message: "Joyeux Noël Vivien ! Reste toujours aussi drôle, et que cette fin d'année t'apporte joie, santé et réussite." },
             { name: "Monel", message: "Joyeux Noël Monel ! Que la magie de Noël illumine ton chemin et que cette nouvelle année t'apporte tout ce que tu souhaites." },
             { name: "Frédéric", message: "Joyeux Noël Frédéric ! Merci pour ta bonne humeur dans la classe. Je te souhaite des fêtes chaleureuses et pleines de bonheur." },
             { name: "Chakirou", message: "Joyeux Noël Chakirou ! Que cette belle saison de fêtes t'offre paix, réussite et de grands moments de rire avec tes proches." },
@@ -689,7 +688,7 @@
             { name: "Arnaud H.", message: "Joyeux Noël Arnaud H. ! Un des deux Arnaud de choc de la classe. Passe de superbes fêtes remplies de bonne humeur !" },
             { name: "Arnaud A.", message: "Joyeux Noël Arnaud A. ! L'autre Arnaud incontournable de notre équipe. Je te souhaite un merveilleux Noël !" },
             { name: "Bernadin", message: "Joyeux Noël Bernadin ! Que cette fête soit synonyme de joie, de partage et de belles victoires pour toi." },
-            { name: "Youssir", message: "Joyeux Noël Youssir, « le rougeau » ! Toujours unique en son genre dans la classe. Que ton Noël soit aussi rayonnant que ton teint !" },
+            { name: "Youssir", message: "Joyeux Noël Youssir ! Toujours unique en son genre dans la classe. Que ton Noël soit rayonnant et rempli de belles surprises !" },
             { name: "Aquilas", message: "Joyeux Noël Aquilas ! Vole haut vers tes rêves en 2027. Très belles fêtes de fin d'année !" },
             { name: "Alexis", message: "Joyeux Noël Alexis, « notre pasteur » ! Merci de veiller spirituellement sur la troupe (on en a bien besoin parfois !). Que Dieu te bénisse abondamment en ces fêtes !" },
             { name: "Ghislain", message: "Joyeux Noël Ghislain ! Heureux de t'avoir parmi nos 32 étoiles. Passe un Noël exceptionnel entouré de bonheur !" }
@@ -1282,13 +1281,13 @@
         })();
 
         /* Écran d'accueil : le premier toucher autorise le son */
-        function enter(withSound) {
+        function enter() {
             $('intro').classList.add('gone');
-            if (withSound) { Sound.start(); Sound.magic(); }
+            Sound.start();
+            Sound.magic();
             triggerMagicRain();
         }
-        $('enter-sound').addEventListener('click', () => enter(true));
-        $('enter-mute').addEventListener('click', () => enter(false));
+        $('enter-sound').addEventListener('click', enter);
 
         /* Compte à rebours jusqu'à minuit (heure du téléphone) */
         let wasBefore = false;
